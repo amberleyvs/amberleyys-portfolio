@@ -1,46 +1,46 @@
 {
   "roles": [
     {
-      "title": "Teaching Assistant - Foundations of Programming 1",
+      "title": "Teaching Assistant, Foundations of Programming 1",
       "org": "Faculty of Computer Science, Universitas Indonesia",
       "start": "August 2026",
       "end": null,
       "points": [
-        "Assist lecturers in running a 2-hour weekly lab session for 55 students, working alongside 3 other TAs.",
-        "Grade weekly lab assignments and give students feedback.",
-        "Design problem sets that reinforce core programming concepts."
+        "Teach Python and Git in weekly 2-hour lab sessions for 55 students, in a 495-student course, working with 3 other TAs.",
+        "Grade weekly assignments for 15 students with written feedback, and designed a problem set on conditionals."
       ]
     },
     {
       "title": "AI Research Assistant",
-      "org": "Faculty of Computer Science, Universitas Indonesia",
+      "org": "Computer Systems Laboratory, Faculty of Computer Science, Universitas Indonesia",
       "start": "August 2026",
       "end": null,
       "points": [
-        "Contribute to a research project on fall detection.",
-        "Review academic literature to identify relevant methods and findings for the project."
+        "Assist in researching FAMS (Fall and Activity Monitoring System), a multimodal dataset of simulated falls and daily activities that combines wearable inertial sensors and video, for fall detection.",
+        "Reviewing 7 papers on fall-risk detection to support the FAMS research."
       ]
     },
     {
       "title": "Co-Project Director of SISTECH 2026",
       "org": "RISTEK Fasilkom UI",
       "start": "March 2026",
-      "end": null,
+      "end": "November 2026",
       "points": [
-        "Co-lead the strategic planning and execution of SISTECH 2026, a women-in-tech development program.",
-        "Coordinate six technical and non-technical divisions to align program objectives and deliverables.",
-        "Developed program timelines, learning paths, and final project frameworks.",
-        "Manage stakeholder relations, recruitment processes, and operational planning."
+        "Co-led planning and delivery of a women-in-tech mentorship program pairing 160 mentees (selected from 401 applicants) with 36 industry mentors across 2 programs and 6 technical fields.",
+        "Aligned 6 RISTEK Divisions, 12 Teaching Assistants and 24 interns to deliver all 7 program activities by writing briefing docs, onboarding TAs, and following up on deadlines for course plans, hands-on tasks and project checkpoints.",
+        "Co-designed a cross-path Final Project (a women-safety web app) built by 12 groups from PRD to working product in 3 checkpoints, rated 4.55/5 by mentees. Re-scoped the Digital Marketing track into a separate project after low enrolment.",
+        "Led event-day operations for SISTECH Day Out at Grab, as main on-site contact coordinating a 30-person team and 63 mentees, with 92.6% of attendees satisfied.",
+        "Achieved a 96.9% graduation rate (155 of 160 mentees) and 4.73/5 satisfaction, above the 4.5 target, with no activity cancelled despite timeline slips."
       ]
     },
     {
       "title": "Vice-Manager of Partnerships",
       "org": "COMPFEST",
       "start": "March 2026",
-      "end": null,
+      "end": "November 2026",
       "points": [
-        "Co-lead sponsorship and media partnership strategy for COMPFEST, overseeing PICs and staff across both workstreams.",
-        "Coordinate team execution to make sure partnership targets are met."
+        "Co-led the Partnerships division (19 people across the Sponsorship and Media Partner teams), which secured Rp97M in cash sponsorship from Wiz.AI and US$1.9K in Google Cloud credits.",
+        "Supervised both teams to keep deliverables on schedule, including 20 media partnerships that promoted the festival across social media and the event."
       ]
     },
     {
@@ -54,14 +54,14 @@
       ]
     },
     {
-      "title": "Business Growth and Partnerships Associate",
+      "title": "Business Growth & Partnerships Associate",
       "org": "RISTEK Fasilkom UI",
       "start": "March 2025",
       "end": "February 2026",
       "points": [
-        "Secured community and media partnerships for the SISTECH Program, supporting promotion and participant outreach.",
-        "Secured community and media partnerships for the Bikun Tracker Program to boost visibility and user engagement.",
-        "Managed Open Class BGP: secured speakers, organized webinars, and coordinated mentoring sessions."
+        "Secured 4 media partners and 2 industry mentors for SISTECH to support promotion and mentoring.",
+        "Secured 5 media partners for Bikun Tracker to boost publication reach.",
+        "Co-organized Open Class BGP, a business case program for 20 students selected from 48 applicants, supported by 5 industry mentors and a judging panel."
       ]
     },
     {
