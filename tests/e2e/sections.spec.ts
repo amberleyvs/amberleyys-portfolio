@@ -30,11 +30,34 @@ test("clicking outside the popup closes it", async ({ page }) => {
   await expect(dialog).toBeHidden();
 });
 
-test("with three projects, there is nothing more to show", async ({ page }) => {
+test("Projects shows every card at once, all the same size", async ({ page }) => {
   await page.goto("/");
   const work = page.locator("#projects");
-  await expect(work.getByRole("button", { name: /^(MySawit|Movezz|Ride-Hailing Platform)$/ })).toHaveCount(3);
+  const visibleTitles = work.getByRole("heading", { level: 3 }).filter({ visible: true });
+  await expect(visibleTitles).toHaveText(["Crosswalk Jakarta", "Movezz", "Ride-Hailing Platform", "MySawit"]);
   await expect(work.getByRole("button", { name: /See more/ })).toHaveCount(0);
+
+  const boxes = await work.locator("#project-list > li").evaluateAll((cards) =>
+    cards.map((card) => {
+      const { width, height } = card.getBoundingClientRect();
+      return { width: Math.round(width), height: Math.round(height) };
+    }),
+  );
+  expect(new Set(boxes.map((box) => box.width)).size).toBe(1);
+  expect(new Set(boxes.map((box) => box.height)).size).toBe(1);
+});
+
+test("Crosswalk Jakarta links to its repository and live site", async ({ page }) => {
+  await page.goto("/");
+  const work = page.locator("#projects");
+  await expect(work.getByRole("link", { name: "Crosswalk Jakarta on GitHub (opens in a new tab)" })).toHaveAttribute(
+    "href",
+    "https://github.com/amberleyvs/crosswalk-jakarta",
+  );
+  await expect(work.getByRole("link", { name: "Crosswalk Jakarta live site (opens in a new tab)" })).toHaveAttribute(
+    "href",
+    "https://crosswalkjkt.id",
+  );
 });
 
 test("Experience shows 3 roles, and See more reveals the rest in place", async ({ page }) => {
@@ -45,7 +68,7 @@ test("Experience shows 3 roles, and See more reveals the rest in place", async (
 
   await section.getByRole("button", { name: /See more/ }).click();
   await expect(visibleTitles).toHaveCount(7);
-  await expect(page.locator("[data-first-extra]")).toBeFocused();
+  await expect(page.locator("#experience-timeline [data-first-extra]")).toBeFocused();
 
   await section.getByRole("button", { name: "See less" }).click();
   await expect(visibleTitles).toHaveCount(3);

@@ -90,7 +90,31 @@
 }
 
 @media (max-width: 640px) {
+  .thumb {
+    aspect-ratio: 2 / 1;
+  }
+
   .body {
-    padding: 16px 20px 20px;
+    padding: 14px 16px 12px;
+  }
+
+  .title {
+    margin-bottom: 4px;
+    font-size: 1.375rem;
+  }
+
+  .summary {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+    margin-bottom: 12px;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  .repos {
+    padding-top: 4px;
   }
 }

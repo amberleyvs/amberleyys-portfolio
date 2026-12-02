@@ -11,8 +11,6 @@ import styles from "./ProjectCard.module.css";
 
 type Props = {
   project: Project;
-  extra?: boolean;
-  firstExtra?: boolean;
 };
 
 function Thumbnail({ project }: { project: Project }) {
@@ -20,19 +18,14 @@ function Thumbnail({ project }: { project: Project }) {
   if (!first) return <Placeholder className={styles.placeholder} label={`${project.title} screenshot or video`} />;
 
   if (first.type === "video") return <LoopingVideo className={styles.image} src={first.preview ?? first.src} poster={first.poster} />;
-  return <Image className={styles.image} src={first.src} alt="" fill sizes="(max-width: 640px) 100vw, (max-width: 1023px) 50vw, 410px" />;
+  return <Image className={styles.image} src={first.src} alt="" fill sizes="(max-width: 640px) 100vw, (max-width: 1360px) 50vw, 640px" />;
 }
 
-export function ProjectCard({ project, extra = false, firstExtra = false }: Props) {
+export function ProjectCard({ project }: Props) {
   const [open, setOpen] = useState(false);
 
   return (
-    <li
-      className={styles.card}
-      data-extra={extra || undefined}
-      data-first-extra={firstExtra || undefined}
-      tabIndex={firstExtra ? -1 : undefined}
-    >
+    <li className={styles.card}>
       <div className={styles.thumb}>
         <Thumbnail project={project} />
       </div>

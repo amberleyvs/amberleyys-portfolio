@@ -1,5 +1,38 @@
 [
   {
+    "slug": "crosswalk-jakarta",
+    "title": "Crosswalk Jakarta",
+    "type": "Web application",
+    "summary": "A church website where members can see upcoming events, register, watch services online, give, and join serving teams and Bible study groups.",
+    "description": "Crosswalk Jakarta's new website replaces the church's Linktree with one place to see upcoming events, register for them, watch services online, give, and join serving teams and Bible study groups. Church admins can publish events, build custom registration forms, export responses and manage past events, with access set by role.",
+    "role": "Lead Full-Stack Developer",
+    "tags": [
+      "Go",
+      "Next.js",
+      "PostgreSQL",
+      "Docker"
+    ],
+    "media": [
+      {
+        "type": "video",
+        "src": "/work/crosswalk-jakarta.mp4",
+        "preview": "/work/crosswalk-jakarta-preview.mp4",
+        "poster": "/work/crosswalk-jakarta-poster.jpg",
+        "alt": "Crosswalk Jakarta promotional video"
+      }
+    ],
+    "links": [
+      {
+        "label": "GitHub",
+        "url": "https://github.com/amberleyvs/crosswalk-jakarta"
+      },
+      {
+        "label": "Live site",
+        "url": "https://crosswalkjkt.id"
+      }
+    ]
+  },
+  {
     "slug": "movezz",
     "title": "Movezz",
     "type": "Web & mobile application",

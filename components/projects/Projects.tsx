@@ -1,9 +1,6 @@
 import { ProjectCard } from "@/components/projects/ProjectCard";
-import { ShowMore } from "@/components/ui/ShowMore";
 import { projects } from "@/lib/content";
 import styles from "./Projects.module.css";
-
-const VISIBLE_PROJECTS = 3;
 
 export function Projects() {
   return (
@@ -14,18 +11,11 @@ export function Projects() {
         </h2>
       </div>
 
-      <ShowMore total={projects.length} visible={VISIBLE_PROJECTS} controls="project-list">
-        <ul id="project-list" role="list" className={`reveal-group ${styles.grid}`}>
-          {projects.map((project, index) => (
-            <ProjectCard
-              key={project.slug}
-              project={project}
-              extra={index >= VISIBLE_PROJECTS}
-              firstExtra={index === VISIBLE_PROJECTS}
-            />
-          ))}
-        </ul>
-      </ShowMore>
+      <ul id="project-list" role="list" className={`reveal-group ${styles.grid}`}>
+        {projects.map((project) => (
+          <ProjectCard key={project.slug} project={project} />
+        ))}
+      </ul>
     </section>
   );
 }
