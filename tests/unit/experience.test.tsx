@@ -19,12 +19,24 @@ describe("Experience on Home", () => {
     expect(entryTitles()).not.toContain("Bachelor of Computer Science");
   });
 
-  it("shows each role's organization and what was done there", () => {
+  it("shows each role's organization, with what was done there behind a click", () => {
     render(<Experience />);
     const [first] = experience.roles;
     const firstRole = screen.getAllByRole("listitem").find((item) => item.textContent?.includes(first.title))!;
     expect(within(firstRole).getByText(first.org)).toBeInTheDocument();
-    expect(within(firstRole).getByText(first.points[0])).toBeInTheDocument();
+
+    const toggle = within(firstRole).getByRole("button", { name: first.title });
+    expect(toggle).toHaveAttribute("aria-expanded", "false");
+    expect(firstRole).not.toHaveAttribute("data-open");
+    const points = document.getElementById(toggle.getAttribute("aria-controls")!)!;
+    expect(within(points).getByText(first.points[0])).toBeInTheDocument();
+
+    fireEvent.click(toggle);
+    expect(toggle).toHaveAttribute("aria-expanded", "true");
+    expect(firstRole).toHaveAttribute("data-open");
+
+    fireEvent.click(toggle);
+    expect(toggle).toHaveAttribute("aria-expanded", "false");
   });
 
   it("has a See more button that expands and collapses the list", () => {

@@ -15,7 +15,7 @@
 
 .entry {
   position: relative;
-  padding-bottom: 48px;
+  padding-bottom: 32px;
 }
 
 .entry:last-child {
@@ -37,6 +37,10 @@
   background: var(--blue);
 }
 
+.head {
+  position: relative;
+}
+
 .dates {
   margin-bottom: 6px;
   color: var(--blue-dark);
@@ -55,6 +59,71 @@
   color: var(--ink-3);
   font-family: var(--font-mono);
   font-size: 0.9375rem;
+}
+
+.toggle {
+  display: inline;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  cursor: default;
+}
+
+.toggle::after {
+  content: "";
+  position: absolute;
+  inset: -6px -8px;
+}
+
+.chevron {
+  display: none;
+}
+
+:global(.js) .toggle {
+  cursor: pointer;
+}
+
+:global(.js) .chevron {
+  display: inline-block;
+  margin-left: 8px;
+  vertical-align: -0.05em;
+  color: var(--blue-dark);
+  transition: transform var(--duration-hover) var(--ease-out);
+}
+
+:global(.js) .toggle:hover {
+  text-decoration-color: currentColor;
+  text-decoration-line: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+:global(.js) .toggle:hover > .chevron {
+  transform: translateY(2px);
+}
+
+:global(.js) [data-open] .chevron,
+:global(.js) [data-open] .toggle:hover > .chevron {
+  transform: rotate(180deg);
+}
+
+.toggle:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+.toggle:focus-visible::after {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--pink);
+}
+
+:global(.js) .entry:not([data-open]) .points {
+  display: none;
 }
 
 .points {
@@ -82,7 +151,7 @@
   }
 
   .entry {
-    padding-bottom: 36px;
+    padding-bottom: 24px;
   }
 
   .marker {

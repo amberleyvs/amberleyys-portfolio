@@ -3,10 +3,10 @@ import { expect, test } from "@playwright/test";
 test("a project card opens in a popup and closes again", async ({ page }) => {
   await page.goto("/");
   const work = page.locator("#work");
-  const open = work.getByRole("button", { name: "MySawit" });
-  const dialog = page.getByRole("dialog", { name: "MySawit" });
+  const open = work.getByRole("button", { name: "Nyawitt" });
+  const dialog = page.getByRole("dialog", { name: "Nyawitt" });
 
-  await work.getByRole("listitem").filter({ has: page.getByRole("button", { name: "MySawit" }) }).click();
+  await work.getByRole("listitem").filter({ has: page.getByRole("button", { name: "Nyawitt" }) }).click();
   await expect(dialog).toBeVisible();
   await expect(dialog.getByText(/microservices architecture/)).toBeVisible();
   await expect(dialog.getByText("Role", { exact: true })).toBeVisible();
@@ -17,7 +17,7 @@ test("a project card opens in a popup and closes again", async ({ page }) => {
   await expect(open).toBeFocused();
 
   await open.click();
-  await dialog.getByRole("button", { name: "Close MySawit" }).click();
+  await dialog.getByRole("button", { name: "Close Nyawitt" }).click();
   await expect(dialog).toBeHidden();
 });
 
@@ -34,7 +34,7 @@ test("Projects shows every card at once, all the same size", async ({ page }) =>
   await page.goto("/");
   const work = page.locator("#projects");
   const visibleTitles = work.getByRole("heading", { level: 3 }).filter({ visible: true });
-  await expect(visibleTitles).toHaveText(["Crosswalk Jakarta", "Movezz", "Ride-Hailing Platform", "MySawit"]);
+  await expect(visibleTitles).toHaveText(["Crosswalk Jakarta", "Movezz", "OjekLingkar", "Nyawitt"]);
   await expect(work.getByRole("button", { name: /See more/ })).toHaveCount(0);
 
   const boxes = await work.locator("#project-list > li").evaluateAll((cards) =>
@@ -74,8 +74,22 @@ test("Experience shows 3 roles, and See more reveals the rest in place", async (
   await expect(visibleTitles).toHaveCount(3);
 });
 
+test("a role's details stay hidden until its title is clicked", async ({ page }) => {
+  await page.goto("/");
+  const section = page.locator("section", { has: page.locator("#experience-heading") });
+  const toggle = section.getByRole("button", { name: "AI Research Assistant" });
+  const details = section.getByText(/Reviewing 7 papers/);
+
+  await expect(details).toBeHidden();
+  await toggle.click();
+  await expect(toggle).toHaveAttribute("aria-expanded", "true");
+  await expect(details).toBeVisible();
+  await toggle.click();
+  await expect(details).toBeHidden();
+});
+
 test("Home is the only page", async ({ page }) => {
-  for (const path of ["/about", "/off-the-clock", "/behind", "/contact", "/experience", "/work", "/work/mysawit"]) {
+  for (const path of ["/about", "/off-the-clock", "/behind", "/contact", "/experience", "/work", "/work/nyawitt"]) {
     expect((await page.goto(path))?.status(), path).toBe(404);
   }
 });

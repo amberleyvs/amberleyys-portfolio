@@ -23,6 +23,6 @@ describe("Home page", () => {
 
   it("shows each project as a card that opens a popup", () => {
     render(<Home />);
-    expect(screen.getByRole("button", { name: "MySawit" })).toHaveAttribute("aria-haspopup", "dialog");
+    expect(screen.getByRole("button", { name: "Nyawitt" })).toHaveAttribute("aria-haspopup", "dialog");
   });
 });

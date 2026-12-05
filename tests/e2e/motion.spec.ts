@@ -55,6 +55,7 @@ test.describe("without JavaScript", () => {
     const section = page.locator("section", { has: page.locator("#experience-heading") });
     await expect(section.getByRole("heading", { level: 3 }).filter({ visible: true })).toHaveCount(7);
     await expect(section.getByRole("button", { name: /See more/ })).toBeHidden();
+    await expect(section.getByText(/Reviewing 7 papers/)).toBeVisible();
   });
 
   test("every section is visible", async ({ page }) => {
